@@ -115,7 +115,7 @@ p { text-wrap: pretty; }
 .node.l { left: calc(var(--gut) * -1 - 4px); }
 .node.r { right: calc(var(--gut) * -1 - 4px); }
 /* Once the frame fills the window, keep the markers inside it so nothing scrolls sideways. */
-@media (max-width: 1310px) { .node.l { left: calc(var(--gut) * -1); } .node.r { right: calc(var(--gut) * -1); } }
+@media (max-width: 1320px) { .node.l { left: calc(var(--gut) * -1 + 4px); } .node.r { right: calc(var(--gut) * -1 + 4px); } }
 @media (max-width: 759px) { .node { display: none; } }
 .sec-n { position: absolute; top: 0; right: calc(var(--gut) * -1); padding: 8px 16px; font: 400 12px/1.4 var(--mono), monospace; color: var(--quiet); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
 .sec-n::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; background: var(--accent); vertical-align: 1px; }

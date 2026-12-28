@@ -114,6 +114,8 @@ p { text-wrap: pretty; }
 .node { position: absolute; top: -4px; width: 9px; height: 9px; transform: rotate(45deg) skew(12deg, 12deg); background: var(--paper); border: 1px solid var(--ink); z-index: 3; }
 .node.l { left: calc(var(--gut) * -1 - 4px); }
 .node.r { right: calc(var(--gut) * -1 - 4px); }
+/* Once the frame fills the window, keep the markers inside it so nothing scrolls sideways. */
+@media (max-width: 1310px) { .node.l { left: calc(var(--gut) * -1); } .node.r { right: calc(var(--gut) * -1); } }
 @media (max-width: 759px) { .node { display: none; } }
 .sec-n { position: absolute; top: 0; right: calc(var(--gut) * -1); padding: 8px 16px; font: 400 12px/1.4 var(--mono), monospace; color: var(--quiet); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
 .sec-n::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; background: var(--accent); vertical-align: 1px; }
@@ -338,7 +340,7 @@ p { text-wrap: pretty; }
 .wordmark .bar polygon { transition: fill .25s; }
 .wordmark .bar:hover .left { fill: #a3144f; } .wordmark .bar:hover .right { fill: #6f0833; } .wordmark .bar:hover .cap { fill: #cf4a7d; }
 .foot-strip { margin-top: 0; }
-.foot-strip a { color: var(--ink); }
+.foot-strip a { color: var(--ink); margin: -13px 0; padding: 13px 0; }
 @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > div:first-child { grid-column: 1 / -1; border-bottom: 1px solid var(--line); } .foot-grid > div:nth-child(2) { border-left: 0; } .foot-grid > div { padding-block: 36px; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -1,16 +1,13 @@
 import Stems from '../../../components/Stems'
 import { PieceHead, Next } from '../../../components/Piece'
+import { page } from '../../../lib/seo'
 
-export const metadata = {
-  title: 'The stable stems',
-  description: 'The sizes of the first fifteen stable homotopy groups of spheres, and the pattern hidden in every fourth one.',
-  alternates: { canonical: '/explore/stems' },
-}
+export const metadata = page('/explore/stems')
 
 export default function Page() {
   return (
-    <div className="dark">
-      <div className="frame">
+    <div className="piece dark">
+      <div>
         <PieceHead title="The stable stems">
           These groups count the ways to wrap one sphere around another once the dimensions are large. The sizes look
           erratic, but the peaks arrive every fourth step. That regularity is the first chromatic layer showing through.

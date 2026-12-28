@@ -1,15 +1,12 @@
 import Symmetry, { EulerClass } from '../../../components/Symmetry'
 import { PieceHead, Next } from '../../../components/Piece'
+import { page } from '../../../lib/seo'
 
-export const metadata = {
-  title: 'A sphere with a symmetry',
-  description: 'Animations of the group with two elements acting on spheres, their fixed points, and the Euler class of the sign representation.',
-  alternates: { canonical: '/explore/symmetry' },
-}
+export const metadata = page('/explore/symmetry')
 
 export default function Page() {
   return (
-    <div className="frame">
+    <div className="piece">
       <PieceHead title="A sphere with a symmetry">
         C<sub>2</sub> is the group with two elements: do nothing, or flip. The same sphere can carry that flip in different
         ways, and equivariant homotopy theory treats each one as a different sphere.

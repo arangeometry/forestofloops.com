@@ -1,0 +1,22 @@
+# Forest of Loops
+
+> The website of Arannya Bhattacherjee, a second-year PhD student in mathematics at New Mexico State University (NMSU), working on chromatic and equivariant homotopy theory. Advisor: Prasit Bhattacharya. Contact: arannya5@nmsu.edu
+
+## Research
+- [New C2-equivariant infinite families and the HF2-Hurewicz image](https://arxiv.org/abs/2611.16462): preprint, November 2026, with Mason Adams, Prasit Bhattacharya and Alex Waugh. Studies the stable homotopy groups of spheres with a symmetry of order two, determines what part is visible to mod 2 homology, and finds new infinite families that are invisible to it.
+- [Research page](https://forestofloops.com/research)
+
+## Resources
+- [Resources page](https://forestofloops.com/resources): lecture notes on Topics in Topology (137 pages), Modules and Homological Algebra (82 pages) and Measure Theory and Integration (120 pages); an M.Sc. thesis on generalized blowing-up (IISER Thiruvananthapuram, 2023); short notes on the cohomology rings of complex and real projective space and on Haar measure.
+
+## About
+- [Curriculum Vitae and contact](https://forestofloops.com/curriculum-vitae)
+- [Teaching](https://forestofloops.com/teaching): courses at NMSU, Fall 2025 to Fall 2026
+
+## Explore
+- [Homotopy through a prism](https://forestofloops.com/explore/chromatic): chromatic homotopy theory
+- [A sphere with a symmetry](https://forestofloops.com/explore/symmetry): equivariant homotopy theory and the Euler class
+- [The Hopf map in 3D](https://forestofloops.com/explore/hopf)
+- [Plant a loop](https://forestofloops.com/explore/forest): fundamental groups
+- [The stable stems](https://forestofloops.com/explore/stems)
+- [Blowing up a point in 3D](https://forestofloops.com/explore/blowing-up)

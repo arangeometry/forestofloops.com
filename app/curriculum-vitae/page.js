@@ -1,31 +1,24 @@
 import Image from 'next/image'
+import { Button, PageHead, Section } from '../../components/Kit'
 import { site } from '../../lib/content'
+import { page } from '../../lib/seo'
 
-export const metadata = {
-  title: 'Curriculum Vitae & Contact',
-  description: 'Curriculum vitae and contact details for Arannya Bhattacherjee.',
-  alternates: { canonical: '/curriculum-vitae' },
-}
+export const metadata = page('/curriculum-vitae')
 
 export default function CV() {
   return (
     <>
-      <h1 className="plain-title">Curriculum Vitae &amp; Contact</h1>
-      <div className="page">
-        <div className="cv-head">
-          <h2>CV</h2>
-          <a href={site.cv}>Open the PDF</a>
-        </div>
+      <PageHead title={<>Curriculum Vitae <span>&amp; Contact</span></>} />
+      <Section n="01" label="Two pages, PDF" title="CV" action={<Button href={site.cv}>Open the PDF</Button>}>
         <div className="cv-pages">
           {[1, 2].map((n) => (
             <a key={n} href={`${site.cv}#page=${n}`}>
-              <Image src={`/cv-page-${n}.png`} width={1075} height={1520} sizes="(max-width: 760px) 92vw, 520px" priority={n === 1} alt={`Page ${n} of the CV. Opens the PDF, which has readable text.`} />
+              <Image src={`/cv-page-${n}.png`} width={1075} height={1521} priority={n === 1} alt={`Page ${n} of the CV. Opens the PDF, which has readable text.`} />
             </a>
           ))}
         </div>
-        <h2>Contact</h2>
-        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
-      </div>
+      </Section>
+      <Section n="02" id="contact" label="Email" title="Contact" lede={<a className="big-link" href={`mailto:${site.email}`}>{site.email}</a>} />
     </>
   )
 }

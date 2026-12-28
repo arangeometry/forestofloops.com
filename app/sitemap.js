@@ -1,5 +1,6 @@
-import { nav, pieces, site } from '../lib/content'
+import { site } from '../lib/content'
+import { paths } from '../lib/seo'
 
 export default function sitemap() {
-  return [...nav, ...pieces].map((n) => ({ url: `${site.url}${n.href === '/' ? '' : n.href}` }))
+  return paths.map((p) => ({ url: `${site.url}${p === '/' ? '' : p}`, lastModified: '2026-12-29' }))
 }

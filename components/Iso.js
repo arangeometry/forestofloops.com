@@ -78,12 +78,13 @@ export function Curve({ points, className = 'curve' }) {
   return <polyline className={className} points={poly(points)} />
 }
 
-export function Bar({ x, y, s, h, className = '' }) {
+export function Bar({ x, y, s, h, z = 0, className = '' }) {
+  const t = z + h
   return (
     <g className={`bar ${className}`}>
-      <polygon className="left" points={poly([[x, y + s, 0], [x + s, y + s, 0], [x + s, y + s, h], [x, y + s, h]])} />
-      <polygon className="right" points={poly([[x + s, y, 0], [x + s, y + s, 0], [x + s, y + s, h], [x + s, y, h]])} />
-      <polygon className="cap" points={poly([[x, y, h], [x + s, y, h], [x + s, y + s, h], [x, y + s, h]])} />
+      <polygon className="left" points={poly([[x, y + s, z], [x + s, y + s, z], [x + s, y + s, t], [x, y + s, t]])} />
+      <polygon className="right" points={poly([[x + s, y, z], [x + s, y + s, z], [x + s, y + s, t], [x + s, y, t]])} />
+      <polygon className="cap" points={poly([[x, y, t], [x + s, y, t], [x + s, y + s, t], [x, y + s, t]])} />
     </g>
   )
 }

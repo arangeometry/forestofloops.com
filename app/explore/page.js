@@ -1,66 +1,57 @@
-import Link from 'next/link'
-import { HeroForest, SmallForest } from '../../components/Forest'
+import HeroForest from '../../components/HeroForest'
+import { SmallForest } from '../../components/Forest'
 import { SmallStems } from '../../components/Stems'
-import Blowup from '../../components/Blowup'
 import { SmallSymmetry } from '../../components/Symmetry'
 import { SmallHopf } from '../../components/Hopf'
 import SmallPrism from '../../components/SmallPrism'
+import Blowup from '../../components/Blowup'
 import Stack from '../../components/Stack'
+import { Button, Card, Section } from '../../components/Kit'
 import { pieces, questions } from '../../lib/content'
+import { faqLd, JsonLd, page } from '../../lib/seo'
 
-export const metadata = {
-  title: 'Explore',
-  description: 'Interactive pictures from topology and geometry: chromatic layers, C₂ symmetry, the Hopf map, the stable stems and more.',
-  alternates: { canonical: '/explore' },
-}
+export const metadata = page('/explore')
 
 const art = {
   chromatic: <SmallPrism />, symmetry: <SmallSymmetry />, hopf: <SmallHopf />,
-  forest: <SmallForest />, stems: <SmallStems />, blowup: <Blowup /> }
+  forest: <SmallForest />, stems: <SmallStems />, blowup: <Blowup />,
+}
 
 export default function Explore() {
   return (
-    <div className="frame">
+    <>
+      <JsonLd data={faqLd} />
       <section className="hero">
-        <div>
+        <div className="hero-text">
           <h1>Mathematics <span>you can poke at.</span></h1>
-          <p className="lede">Small moving pictures from chromatic and equivariant homotopy theory, and the subjects around them. None needs any background.</p>
-          <p className="actions"><Link className="btn" href="/explore/chromatic">Start with the prism</Link></p>
+          <p className="lede">
+            Moving pictures from chromatic and equivariant homotopy theory, and the subjects around them. Drag the 3D ones to
+            turn them.
+          </p>
+          <p className="actions"><Button href="/explore/chromatic">Start with the prism</Button></p>
         </div>
         <HeroForest />
       </section>
 
-      <section className="block">
-        <h2>Pick one.</h2>
+      <Section n="01" label="Pictures" title={<>Six pictures. <span>Pick one.</span></>}>
         <ul className="cards">
           {pieces.map((p) => (
-            <li key={p.href}>
-              <Link href={p.href}>
-                <div className={`card-art art-${p.art}`}>{art[p.art]}</div>
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </Link>
-            </li>
+            <Card key={p.href} href={p.href} art={art[p.art]} dark={p.art === 'chromatic' || p.art === 'stems'} title={p.title} body={p.body} foot={p.tag} />
           ))}
         </ul>
-      </section>
+      </Section>
 
-      <section className="block">
-        <h2>Four layers. <span>Each one stands on the last.</span></h2>
+      <Section n="02" label="Layers" title={<>Four layers. <span>Each one stands on the last.</span></>}>
         <Stack />
-      </section>
+      </Section>
 
-      <section className="block">
-        <h2>Good questions, short answers.</h2>
+      <Section n="03" label="Questions" title="Good questions, short answers.">
         <div className="faq">
           {questions.map((x, i) => (
-            <details key={x.q} open={i === 0}>
-              <summary>{x.q}</summary>
-              <p>{x.a}</p>
-            </details>
+            <details key={x.q} open={i === 0}><summary>{x.q}</summary><p>{x.a}</p></details>
           ))}
         </div>
-      </section>
-    </div>
+      </Section>
+    </>
   )
 }

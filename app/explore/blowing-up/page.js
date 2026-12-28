@@ -1,15 +1,12 @@
 import BlowupPlay from '../../../components/BlowupPlay'
 import { PieceHead, Next } from '../../../components/Piece'
+import { page } from '../../../lib/seo'
 
-export const metadata = {
-  title: 'Blowing up a point',
-  description: 'An interactive picture of how blowing up resolves the crossing of a nodal cubic curve.',
-  alternates: { canonical: '/explore/blowing-up' },
-}
+export const metadata = page('/explore/blowing-up')
 
 export default function Page() {
   return (
-    <div className="frame">
+    <div className="piece">
       <PieceHead title="Blowing up a point">
         The curve <span className="nb"><i>y</i>² = <i>x</i>²(<i>x</i> + 1)</span> passes through the origin twice, in two
         different directions. Blowing up the origin records the direction as a height, so the two passes come apart.

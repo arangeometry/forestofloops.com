@@ -1,16 +1,13 @@
 import Chromatic from '../../../components/Chromatic'
 import { PieceHead, Next } from '../../../components/Piece'
+import { page } from '../../../lib/seo'
 
-export const metadata = {
-  title: 'Homotopy through a prism',
-  description: 'An animation of the chromatic layers of stable homotopy theory, each repeating in the rhythm of its own periodicity element.',
-  alternates: { canonical: '/explore/chromatic' },
-}
+export const metadata = page('/explore/chromatic')
 
 export default function Page() {
   return (
-    <div className="dark">
-      <div className="frame">
+    <div className="piece dark">
+      <div>
         <PieceHead title="Homotopy through a prism">
           A prism sorts light by wavelength. Chromatic homotopy theory sorts stable homotopy by height, and each height has
           its own wavelength.

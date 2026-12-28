@@ -1,64 +1,31 @@
 'use client'
 import { useMemo, useState } from 'react'
 import { ease, useClock } from '../lib/useClock'
+import { actions, orbits, turn } from '../lib/maths'
 import { Choice, PlayButton } from './Controls'
+import Stage, { usePlaying } from './Stage'
 
 const R = 150
 const f = (v) => v.toFixed(1)
-
-// Each path(u) runs from the identity (u = 0) to the generator of C₂ (u = 1), so the motion can be seen.
-const turn = ([x, y, z], a) => [x * Math.cos(a) + z * Math.sin(a), y, -x * Math.sin(a) + z * Math.cos(a)]
 const ACTIONS = {
-  turn: {
-    label: 'Half turn', name: <>S<sup>2σ</sup></>,
-    path: (q, u) => turn(q, Math.PI * u),
-    text: 'Only the two poles stay put. The fixed points are two points, a zero-dimensional sphere.',
-  },
-  mirror: {
-    label: 'Mirror', name: <>S<sup>1+σ</sup></>,
-    path: ([x, y, z], u) => [x, y * (1 - 2 * u), z],
-    text: 'The equator stays put while north and south trade places. The fixed points are a circle.',
-  },
-  antipodal: {
-    label: 'Opposite points', name: <>S(3σ)</>,
-    path: ([x, y, z], u) => turn([x, y * (1 - 2 * u), z], Math.PI * u),
-    text: 'Every point moves to the opposite side, so nothing is fixed. This is a free action, and gluing each pair together gives the real projective plane.',
-  },
-}
-
-function orbits(act) {
-  const out = []
-  const N = 90
-  const keep = []
-  for (let i = 0; i < N; i++) {
-    const y = 1 - (2 * (i + 0.5)) / N
-    const r = Math.sqrt(1 - y * y)
-    const a = i * 2.399963
-    const q = [r * Math.cos(a), y, r * Math.sin(a)]
-    const g = act.path(q, 1)
-    const far = (a1, b1) => Math.hypot(a1[0] - b1[0], a1[1] - b1[1], a1[2] - b1[2])
-    if (far(q, g) < 0.3 || keep.some((k) => far(k, q) < 0.24 || far(k, g) < 0.24)) continue
-    keep.push(q, g)
-    out.push([q, g])
-  }
-  return out
+  turn: { label: 'Half turn', name: <>S<sup>2σ</sup></>, text: 'Only the two poles stay put. The fixed points are two points, a zero-dimensional sphere.' },
+  mirror: { label: 'Mirror', name: <>S<sup>1+σ</sup></>, text: 'The equator stays put while north and south trade places. The fixed points are a circle.' },
+  antipodal: { label: 'Opposite points', name: <>S(3σ)</>, text: 'Every point moves to the opposite side, so nothing is fixed. This is a free action, and gluing each pair together gives the real projective plane.' },
 }
 
 const TILT = 0.42
 const YAW = 0.5
 function project(q) {
   const [x, y, z] = turn(q, YAW)
-  const y2 = y * Math.cos(TILT) - z * Math.sin(TILT)
-  const z2 = y * Math.sin(TILT) + z * Math.cos(TILT)
-  return [x * R, -y2 * R, z2]
+  return [x * R, -(y * Math.cos(TILT) - z * Math.sin(TILT)) * R, y * Math.sin(TILT) + z * Math.cos(TILT)]
 }
 
 export function Sphere({ kind, u, odd }) {
-  const act = ACTIONS[kind]
-  const pairs = useMemo(() => orbits(act), [act])
+  const path = actions[kind]
+  const pairs = useMemo(() => orbits(path, 90), [path])
   const dots = pairs.flatMap(([q, g], i) => [
-    { key: `${i}a`, cls: 'a', at: act.path(odd ? g : q, u) },
-    { key: `${i}b`, cls: 'b', at: act.path(odd ? q : g, u) },
+    { key: `${i}a`, cls: 'a', at: path(odd ? g : q, u) },
+    { key: `${i}b`, cls: 'b', at: path(odd ? q : g, u) },
   ]).map((d) => ({ ...d, p: project(d.at) })).sort((a, b) => a.p[2] - b.p[2])
   const back = dots.filter((d) => d.p[2] < 0)
   const front = dots.filter((d) => d.p[2] >= 0)
@@ -87,22 +54,19 @@ export function Sphere({ kind, u, odd }) {
   )
 }
 
-const PERIOD = 2.8
 export default function Symmetry() {
   const [kind, setKind] = useState('turn')
-  const { t, setT, playing, setPlaying, ref } = useClock()
-  const cycle = Math.floor(t / PERIOD)
-  const u = ease(((t % PERIOD) - 0.7) / 1.4)
+  const [playing, setPlaying] = usePlaying()
   return (
-    <div className="panel" ref={ref}>
+    <div className="panel">
       <div className="controls">
-        <Choice label="How C₂ acts" value={kind} onChange={(k) => { setKind(k); setT(0) }} options={Object.entries(ACTIONS).map(([value, a]) => ({ value, label: a.label }))} />
+        <Choice label="How C₂ acts" value={kind} onChange={setKind} options={Object.entries(ACTIONS).map(([value, a]) => ({ value, label: a.label }))} />
         <PlayButton playing={playing} setPlaying={setPlaying} />
       </div>
-      <svg className="sphere" viewBox="-200 -172 400 344" role="img" aria-label={`A dotted sphere. ${ACTIONS[kind].text}`}>
-        <Sphere kind={kind} u={u} odd={cycle % 2 === 1} />
-      </svg>
-      <p className="panel-note"><b>{ACTIONS[kind].name}</b> {ACTIONS[kind].text}</p>
+      <Stage scene="symmetry" kind={kind} playing={playing} label={`A sphere dotted with crimson and grey beads. ${ACTIONS[kind].text}`}>
+        <svg className="sphere" viewBox="-200 -172 400 344"><Sphere kind={kind} u={0} odd={false} /></svg>
+      </Stage>
+      <p className="panel-note"><span><b>{ACTIONS[kind].name}</b> {ACTIONS[kind].text}</span></p>
     </div>
   )
 }
@@ -134,17 +98,17 @@ export function EulerClass() {
       <svg className="sphere euler" viewBox="-200 -150 400 300" role="img" aria-label="A circle with a marked point at the top and another at the bottom.">
         {keep && <path className="axis-line" d="M0 -140V140" />}
         <circle className="circle" r={r} />
-        {keep && [-1, 1].map((k) => { const g = at(k * tug); return <circle key={k} className="ghost" cx={f(g[0])} cy={f(g[1])} r="10" /> })}
+        {keep && [-1, 1].map((k) => { const g = at(k * tug); return <circle key={k} className="tug" cx={f(g[0])} cy={f(g[1])} r="10" /> })}
         <circle className="fixed-pt" cx="0" cy={-r} r="10" />
         <circle className="fixed-pt" cx={f(x)} cy={f(y)} r="10" />
         <text x="22" y={-r - 12}>∞</text>
         <text x="22" y={r + 26}>0</text>
       </svg>
-      <p className="panel-note">
+      <p className="panel-note"><span>
         {keep
           ? 'The flip pins both points. Any step to the right would have to be matched by a step to the left, and one point cannot do both.'
           : 'Without the flip, the lower point slides round to meet the upper one. The map can be shrunk away to nothing.'}
-      </p>
+      </span></p>
     </div>
   )
 }

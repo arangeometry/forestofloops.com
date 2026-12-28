@@ -1,15 +1,12 @@
 import Hopf, { DoubleCover } from '../../../components/Hopf'
 import { PieceHead, Next } from '../../../components/Piece'
+import { page } from '../../../lib/seo'
 
-export const metadata = {
-  title: 'The Hopf map',
-  description: 'An animation of the Hopf fibration and of its C₂-fixed points, where it becomes multiplication by two.',
-  alternates: { canonical: '/explore/hopf' },
-}
+export const metadata = page('/explore/hopf')
 
 export default function Page() {
   return (
-    <div className="frame">
+    <div className="piece">
       <PieceHead title="The Hopf map">
         The three-dimensional sphere is made of circles, one for each point of an ordinary sphere. Sending each circle to its
         point is the Hopf map, and it gives the first interesting stable stem.

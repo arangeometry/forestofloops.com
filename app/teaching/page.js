@@ -1,23 +1,16 @@
+import { PageHead, Rows } from '../../components/Kit'
 import { teaching } from '../../lib/content'
+import { page } from '../../lib/seo'
 
-export const metadata = {
-  title: 'Teaching',
-  description: 'Courses graded, tutored and assisted by Arannya Bhattacherjee at New Mexico State University, Fall 2025 to Fall 2026.',
-  alternates: { canonical: '/teaching' },
-}
+export const metadata = page('/teaching')
 
 export default function Teaching() {
   return (
     <>
-      <h1 className="plain-title">Teaching</h1>
-      <div className="page terms">
-        {teaching.map((t) => (
-          <section key={t.term}>
-            <h2>{t.term}</h2>
-            <ol>{t.items.map((i) => <li key={i}>{i}</li>)}</ol>
-          </section>
-        ))}
-      </div>
+      <PageHead title="Teaching" strip={[['First term', 'Fall 2025'], ['Latest term', 'Fall 2026'], ['Department', 'Mathematics, NMSU']]} />
+      <section className="sec plain">
+        <Rows head="h2" items={teaching.map((t) => ({ title: t.term, body: <ol className="lines num">{t.items.map((i) => <li key={i}>{i}</li>)}</ol> }))} />
+      </section>
     </>
   )
 }

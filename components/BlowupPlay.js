@@ -1,12 +1,13 @@
 'use client'
 import { useState } from 'react'
 import Blowup from './Blowup'
+import Stage from './Stage'
 
 export default function BlowupPlay() {
-  const [v, setV] = useState(35)
+  const [v, setV] = useState(45)
   return (
     <div className="panel">
-      <Blowup amount={v / 100} />
+      <Stage scene="blowup" v={v / 100} label="A looped curve floating above a plane. Its shadow on the plane crosses itself."><Blowup amount={v / 100} /></Stage>
       <div className="slider">
         <label htmlFor="lift">Pull the crossing apart</label>
         <input id="lift" type="range" min="0" max="100" value={v} onChange={(e) => setV(Number(e.target.value))} />

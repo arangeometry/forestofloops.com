@@ -1,13 +1,10 @@
 import Link from 'next/link'
+import { PageHead } from './Kit'
 import { pieces } from '../lib/content'
 
 export function PieceHead({ title, children }) {
   return (
-    <section className="piece-head">
-      <Link href="/explore" className="back">Explore</Link>
-      <h1>{title}</h1>
-      <p className="lede">{children}</p>
-    </section>
+    <PageHead back title={title} lede={children} />
   )
 }
 

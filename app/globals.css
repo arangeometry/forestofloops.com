@@ -177,6 +177,14 @@ p { text-wrap: pretty; }
 .lines.num li::marker { color: var(--quiet); }
 @media (max-width: 860px) { .rows > li { grid-template-columns: 34px minmax(0, 1fr); gap: 8px 12px; } .rows > li > div { grid-column: 2; } .row-icon { display: none; } }
 
+/* Facts */
+.facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; border-top: 1px solid var(--line); }
+.facts > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.facts dt { color: var(--quiet); }
+.facts dd { color: var(--ink); overflow-wrap: anywhere; }
+.facts a { color: var(--accent); }
+@media (max-width: 860px) { .facts { grid-template-columns: 1fr; } .facts > div { grid-template-columns: 116px minmax(0, 1fr); } }
+
 /* CV */
 .cv-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: clamp(14px, 3vw, 40px); background: var(--iso) var(--wash); border: 1px solid var(--line); }
 .cv-pages a { display: block; border: 1px solid #cfcfcf; background: #fff; }

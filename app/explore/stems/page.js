@@ -1,12 +1,13 @@
 import Stems from '../../../components/Stems'
 import { PieceHead, Next } from '../../../components/Piece'
-import { page } from '../../../lib/seo'
+import { crumbs, JsonLd, page } from '../../../lib/seo'
 
 export const metadata = page('/explore/stems')
 
 export default function Page() {
   return (
     <div className="piece dark">
+      <JsonLd data={crumbs('/explore/stems')} />
       <div>
         <PieceHead title="The stable stems">
           These groups count the ways to wrap one sphere around another once the dimensions are large. The sizes look

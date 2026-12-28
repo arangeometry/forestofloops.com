@@ -2,6 +2,10 @@
 const nextConfig = {
   poweredByHeader: false,
   images: { unoptimized: true }, // The CV pages are already sized, so the image server isn't needed.
+  // The Vercel address serves the same pages, so send people and crawlers to the real domain.
+  async redirects() {
+    return [{ source: '/:path*', has: [{ type: 'host', value: 'forestofloops.vercel.app' }], destination: 'https://forestofloops.com/:path*', permanent: true }]
+  },
   async headers() {
     return [
       {

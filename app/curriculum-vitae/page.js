@@ -1,13 +1,14 @@
 import Image from 'next/image'
 import { Button, PageHead, Section } from '../../components/Kit'
 import { site } from '../../lib/content'
-import { page } from '../../lib/seo'
+import { crumbs, JsonLd, page } from '../../lib/seo'
 
 export const metadata = page('/curriculum-vitae')
 
 export default function CV() {
   return (
     <>
+      <JsonLd data={crumbs('/curriculum-vitae')} />
       <PageHead title={<>Curriculum Vitae <span>&amp; Contact</span></>} />
       <Section n="01" label="Two pages, PDF" title="CV" action={<Button href={site.cv}>Open the PDF</Button>}>
         <div className="cv-pages">

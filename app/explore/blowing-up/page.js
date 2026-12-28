@@ -1,12 +1,13 @@
 import BlowupPlay from '../../../components/BlowupPlay'
 import { PieceHead, Next } from '../../../components/Piece'
-import { page } from '../../../lib/seo'
+import { crumbs, JsonLd, page } from '../../../lib/seo'
 
 export const metadata = page('/explore/blowing-up')
 
 export default function Page() {
   return (
     <div className="piece">
+      <JsonLd data={crumbs('/explore/blowing-up')} />
       <PieceHead title="Blowing up a point">
         The curve <span className="nb"><i>y</i>² = <i>x</i>²(<i>x</i> + 1)</span> passes through the origin twice, in two
         different directions. Blowing up the origin records the direction as a height, so the two passes come apart.

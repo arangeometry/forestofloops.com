@@ -1,13 +1,14 @@
 import { Button, PageHead, Section } from '../../components/Kit'
 import { Brief, C2, Coauthors, HF2, PaperTitle } from '../../components/Paper'
 import { SmallForest } from '../../components/Forest'
-import { JsonLd, page, paperLd } from '../../lib/seo'
+import { crumbs, JsonLd, page, paperLd } from '../../lib/seo'
 
 export const metadata = page('/research')
 
 export default function Research() {
   return (
     <>
+      <JsonLd data={crumbs('/research')} />
       <JsonLd data={paperLd} />
       <PageHead title="Research" strip={[['Chromatic', 'Homotopy theory'], ['Equivariant', 'Homotopy theory'], ['Latest preprint', 'November 2026']]} />
 

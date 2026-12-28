@@ -1,12 +1,13 @@
 import Hopf, { DoubleCover } from '../../../components/Hopf'
 import { PieceHead, Next } from '../../../components/Piece'
-import { page } from '../../../lib/seo'
+import { crumbs, JsonLd, page } from '../../../lib/seo'
 
 export const metadata = page('/explore/hopf')
 
 export default function Page() {
   return (
     <div className="piece">
+      <JsonLd data={crumbs('/explore/hopf')} />
       <PieceHead title="The Hopf map">
         The three-dimensional sphere is made of circles, one for each point of an ordinary sphere. Sending each circle to its
         point is the Hopf map, and it gives the first interesting stable stem.

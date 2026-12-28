@@ -23,8 +23,8 @@ export default function Home() {
             I’m trying to understand some of them.
           </p>
           <p className="actions">
-            <Button href="/research">Read the preprint</Button>
-            <Button href="/resources" ghost>Browse my notes</Button>
+            <Button href="/about">About me</Button>
+            <Button href="/research" ghost>Read the preprint</Button>
           </p>
         </div>
         <HeroForest />

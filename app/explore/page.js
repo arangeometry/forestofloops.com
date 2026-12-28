@@ -8,7 +8,7 @@ import Blowup from '../../components/Blowup'
 import Stack from '../../components/Stack'
 import { Button, Card, Section } from '../../components/Kit'
 import { pieces, questions } from '../../lib/content'
-import { faqLd, JsonLd, page } from '../../lib/seo'
+import { crumbs, faqLd, JsonLd, page } from '../../lib/seo'
 
 export const metadata = page('/explore')
 
@@ -20,6 +20,7 @@ const art = {
 export default function Explore() {
   return (
     <>
+      <JsonLd data={crumbs('/explore')} />
       <JsonLd data={faqLd} />
       <section className="hero">
         <div className="hero-text">

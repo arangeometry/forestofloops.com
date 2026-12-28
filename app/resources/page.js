@@ -2,7 +2,7 @@ import { Button, Card, PageHead, Rows, Section } from '../../components/Kit'
 import { BundleArt, Icon, MeasureArt, SequenceArt } from '../../components/Art'
 import Blowup from '../../components/Blowup'
 import { drive, lectures } from '../../lib/notes'
-import { JsonLd, page, resourcesLd } from '../../lib/seo'
+import { crumbs, JsonLd, page, resourcesLd } from '../../lib/seo'
 
 export const metadata = page('/resources')
 
@@ -14,6 +14,7 @@ const thesis = drive('1tsQ6qRHcobIorDFvfkiKleDhfSzP0UNC')
 export default function Resources() {
   return (
     <>
+      <JsonLd data={crumbs('/resources')} />
       <JsonLd data={resourcesLd} />
       <PageHead title="Resources"
         lede="Notes I’ve written or typeset from courses and projects, and also my current readings. Each title opens the PDF in Google Drive."

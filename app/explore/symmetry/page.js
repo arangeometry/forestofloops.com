@@ -1,12 +1,13 @@
 import Symmetry, { EulerClass } from '../../../components/Symmetry'
 import { PieceHead, Next } from '../../../components/Piece'
-import { page } from '../../../lib/seo'
+import { crumbs, JsonLd, page } from '../../../lib/seo'
 
 export const metadata = page('/explore/symmetry')
 
 export default function Page() {
   return (
     <div className="piece">
+      <JsonLd data={crumbs('/explore/symmetry')} />
       <PieceHead title="A sphere with a symmetry">
         C<sub>2</sub> is the group with two elements: do nothing, or flip. The same sphere can carry that flip in different
         ways, and equivariant homotopy theory treats each one as a different sphere.

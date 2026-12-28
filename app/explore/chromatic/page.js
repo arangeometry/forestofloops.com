@@ -1,12 +1,13 @@
 import Chromatic from '../../../components/Chromatic'
 import { PieceHead, Next } from '../../../components/Piece'
-import { page } from '../../../lib/seo'
+import { crumbs, JsonLd, page } from '../../../lib/seo'
 
 export const metadata = page('/explore/chromatic')
 
 export default function Page() {
   return (
     <div className="piece dark">
+      <JsonLd data={crumbs('/explore/chromatic')} />
       <div>
         <PieceHead title="Homotopy through a prism">
           A prism sorts light by wavelength. Chromatic homotopy theory sorts stable homotopy by height, and each height has

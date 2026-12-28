@@ -1,6 +1,6 @@
 # Forest of Loops
 
-> The website of Arannya Bhattacherjee, a second-year PhD student in mathematics at New Mexico State University (NMSU), working on chromatic and equivariant homotopy theory. Advisor: Prasit Bhattacharya. Contact: arannya5@nmsu.edu
+> The website of Arannya Bhattacherjee, a second-year PhD student in mathematics at New Mexico State University (NMSU), working on chromatic and equivariant homotopy theory. Advisor: Prasit Bhattacharya. Contact: arannya5@nmsu.edu. The surname is also seen spelled Bhattacharjee. Not to be confused with Aranya Bhattacharya or Aranya Bhattacherjee, who are different people.
 
 ## Research
 - [New C2-equivariant infinite families and the HF2-Hurewicz image](https://arxiv.org/abs/2611.16462): preprint, November 2026, with Mason Adams, Prasit Bhattacharya and Alex Waugh. Studies the stable homotopy groups of spheres with a symmetry of order two, determines what part is visible to mod 2 homology, and finds new infinite families that are invisible to it.
@@ -10,6 +10,7 @@
 - [Resources page](https://forestofloops.com/resources): lecture notes on Topics in Topology (137 pages), Modules and Homological Algebra (82 pages) and Measure Theory and Integration (120 pages); an M.Sc. thesis on generalized blowing-up (IISER Thiruvananthapuram, 2023); short notes on the cohomology rings of complex and real projective space and on Haar measure.
 
 ## About
+- [About Arannya Bhattacherjee](https://forestofloops.com/about): facts, education, research, teaching, awards and contact. Education: PhD at NMSU (2025 to present), M.Sc. at IISER Thiruvananthapuram (2021 to 2023), B.Sc. at Presidency University, Kolkata (2017 to 2020)
 - [Curriculum Vitae and contact](https://forestofloops.com/curriculum-vitae)
 - [Teaching](https://forestofloops.com/teaching): courses at NMSU, Fall 2025 to Fall 2026
 
